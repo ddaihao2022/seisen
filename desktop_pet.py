@@ -28,6 +28,11 @@ CHARACTER_NAME = "Seisen"
 VIEWS = ["front", "side", "back", "side_left"]
 FRAME_COUNT = 24
 
+def ui_font(size):
+    family = "Microsoft YaHei" if sys.platform == "win32" else "PingFang SC"
+    return QFont(family, size)
+
+
 LINES = [
     "你好呀，我是 " + CHARACTER_NAME,
     "今天也要好好写代码",
@@ -73,7 +78,7 @@ class DesktopPet(QWidget):
         self.drag_offset = QPoint()
 
         self.bubble = QLabel(self)
-        self.bubble.setFont(QFont("Microsoft YaHei", 12))
+        self.bubble.setFont(ui_font(12))
         self.bubble.setWordWrap(True)
         self.bubble.setMaximumWidth(self.window_width - 40)
         self.bubble.setAttribute(Qt.WA_TransparentForMouseEvents, True)
@@ -271,7 +276,7 @@ class DesktopPet(QWidget):
 
     def _build_menu(self, parent):
         menu = QMenu(parent)
-        menu.setFont(QFont("Microsoft YaHei", 11))
+        menu.setFont(ui_font(11))
 
         menu.addAction("转个身", lambda: self.rotate(1))
         menu.addAction("跳一下", self.jump)
