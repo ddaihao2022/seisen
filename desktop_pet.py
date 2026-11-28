@@ -23,12 +23,13 @@ from PyQt5.QtWidgets import (
 APP_DIR = Path(__file__).resolve().parent
 ASSETS = APP_DIR / "assets"
 SETTINGS_FILE = APP_DIR / "pet_settings.ini"
+CHARACTER_NAME = "Seisen"
 
 VIEWS = ["front", "side", "back", "side_left"]
 FRAME_COUNT = 24
 
 LINES = [
-    "你好呀，我在这儿",
+    "你好呀，我是 " + CHARACTER_NAME,
     "今天也要好好写代码",
     "伸个懒腰吧，乖",
     "别一直盯着屏幕啦",
@@ -55,7 +56,7 @@ class DesktopPet(QWidget):
         self.setAttribute(Qt.WA_TranslucentBackground, True)
         self.setFixedSize(self.window_width, self.window_height)
         self.setMouseTracking(True)
-        self.setToolTip("拖动移动，双击转身，右键菜单")
+        self.setToolTip(CHARACTER_NAME + "：拖动移动，双击转身，右键菜单")
 
         self.view_index = max(0, VIEWS.index(self.settings.value("view", "front", str)))
         self.opacity = float(self.settings.value("opacity", 1.0))
@@ -111,12 +112,12 @@ class DesktopPet(QWidget):
         self.tray = None
         if QSystemTrayIcon.isSystemTrayAvailable():
             self.tray = QSystemTrayIcon(QIcon(str(ASSETS / "icon.png")), self)
-            self.tray.setToolTip("黑西装桌宠")
+            self.tray.setToolTip(CHARACTER_NAME + " 桌宠")
             self.tray.setContextMenu(self._build_menu(self))
             self.tray.activated.connect(self._on_tray_activated)
             self.tray.show()
 
-        QTimer.singleShot(600, lambda: self.say("你好呀，我来做你的桌宠了", 4200))
+        QTimer.singleShot(600, lambda: self.say("你好呀，我是 " + CHARACTER_NAME + "，来做你的桌宠了", 4200))
         self._schedule_auto_talk()
 
     # ---------- asset and animation ----------
