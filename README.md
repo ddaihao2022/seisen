@@ -56,9 +56,9 @@ macOS：双击 `start_pet.command`，或运行 `python3 desktop_pet.py`。如果
 
 ## 发行版
 
-当前版本：`v1.1.0`
+当前版本：`v1.2.0`
 
-到 GitHub Releases 页面下载 `Seisen-desktop-pet-v1.1.0.zip`，解压后安装依赖并运行对应平台的启动脚本即可。Windows 端已验证；macOS 端提供源码与启动脚本，未在本机做实机验证。
+到 GitHub Releases 页面下载 `Seisen-desktop-pet-v1.2.0.zip`，解压后安装依赖并运行对应平台的启动脚本即可。Windows 端已验证；macOS 端提供源码与启动脚本，未在本机做实机验证。
 
 ## 许可证
 
