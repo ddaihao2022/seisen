@@ -1,5 +1,7 @@
 # Seisen 桌宠
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 Seisen 是一个基于 PyQt5 的跨平台桌面宠物，支持 Windows 与 macOS，角色来自「黑西装青年三视图」人物卡。它以透明无边框窗口悬浮在桌面上，支持拖拽、转身、跳跃、气泡台词和系统托盘操作。
 
 ![Seisen 正面立绘](assets/front.png)
@@ -57,3 +59,13 @@ macOS：双击 `start_pet.command`，或运行 `python3 desktop_pet.py`。如果
 当前版本：`v1.1.0`
 
 到 GitHub Releases 页面下载 `Seisen-desktop-pet-v1.1.0.zip`，解压后安装依赖并运行对应平台的启动脚本即可。Windows 端已验证；macOS 端提供源码与启动脚本，未在本机做实机验证。
+
+## 许可证
+
+本项目采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 协议，完整法律文本见 [LICENSE](LICENSE)。
+
+- **BY（署名）**：分享或改编需保留作者署名、协议声明与原始链接
+- **NC（非商业）**：不得用于商业目的或获取商业利益
+- **SA（相同方式共享）**：改编作品须以相同协议发布
+
+版权所有：代鱼 (ddaihao2022)。
