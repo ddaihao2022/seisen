@@ -2,7 +2,7 @@
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Seisen 是一个基于 PyQt5 的跨平台桌面宠物，支持 Windows 与 macOS，角色来自「黑西装青年三视图」人物卡。它以透明无边框窗口悬浮在桌面上，支持拖拽、转身、跳跃、气泡台词和系统托盘操作。
+Seisen 是一个基于 PyQt5 的跨平台桌面宠物，支持 Windows、macOS 与 Linux（Ubuntu / Debian 等），角色来自「黑西装青年三视图」人物卡。它以透明无边框窗口悬浮在桌面上，支持拖拽、转身、跳跃、气泡台词和系统托盘操作。
 
 ![Seisen 正面立绘](assets/front.png)
 
@@ -18,7 +18,7 @@ Seisen 是一个基于 PyQt5 的跨平台桌面宠物，支持 Windows 与 macOS
 
 ## 环境要求
 
-- Windows 或 macOS
+- Windows、macOS 或 Linux（X11 / XWayland 体验最佳）
 - Python 3.8 及以上（开发验证使用 Windows + Python 3.13）
 - PyQt5 5.15.11
 
@@ -31,6 +31,30 @@ pip install -r requirements.txt
 Windows：双击 `start_pet.bat`，或运行 `python desktop_pet.py`。
 
 macOS：双击 `start_pet.command`，或运行 `python3 desktop_pet.py`。如果系统拦截首次打开，右键点击脚本选择「打开」。当前提供的是源码版启动脚本，不是 `.app` / `.dmg` 安装包。
+
+Linux（Ubuntu / Debian）：
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pyqt5
+./start_pet.sh
+```
+
+也可使用 pip 安装依赖（缺 Qt xcb 插件时补 `libxcb-cursor0 libxkbcommon-x11-0`）：
+
+```bash
+sudo apt install python3-venv python3-pip libxcb-cursor0 libxkbcommon-x11-0
+python3 -m pip install -r requirements.txt
+./start_pet.sh
+```
+
+一键安装到 `~/.local/share/seisen` 并生成桌面启动器（加 `--autostart` 可顺便设置开机自启）：
+
+```bash
+./install_linux.sh --autostart
+```
+
+Linux 端配置保存在 `~/.config/Seisen/pet_settings.ini`（遵循 XDG_CONFIG_HOME）。
 
 ## 操作方式
 
@@ -50,15 +74,23 @@ macOS：双击 `start_pet.command`，或运行 `python3 desktop_pet.py`。如果
 - `desktop_pet.py`：桌宠主程序
 - `start_pet.bat`：Windows 一键启动脚本
 - `start_pet.command`：macOS 一键启动脚本
+- `start_pet.sh`：Linux 一键启动脚本
+- `install_linux.sh`：Linux 安装与桌面启动器生成脚本
 - `assets/`：透明立绘、托盘图标与原始裁图
 - `pet_settings.ini`：运行时生成本地配置，不纳入版本管理
 - `requirements.txt`：Python 依赖
 
 ## 发行版
 
-当前版本：`v1.2.0`
+当前版本：`v1.3.0`
 
-到 GitHub Releases 页面下载 `Seisen-desktop-pet-v1.2.0.zip`，解压后安装依赖并运行对应平台的启动脚本即可。Windows 端已验证；macOS 端提供源码与启动脚本，未在本机做实机验证。
+到 GitHub Releases 页面下载 `Seisen-desktop-pet-v1.3.0.zip`，解压后安装依赖并运行对应平台的启动脚本即可。Windows 端已验证；macOS 与 Linux 端提供源码与启动脚本，未在本机做实机验证。
+
+### Linux 已知事项
+
+- 推荐 X11 或 XWayland 会话；纯 Wayland 下 Qt5 的窗口置顶与拖动可能受窗口管理器限制。
+- GNOME 桌面默认不显示系统托盘，需安装 `gnome-shell-extension-appindicator`；KDE / XFCE 通常原生支持。
+- 字体优先使用 Noto Sans CJK SC / 思源黑体 / 文泉驿，未安装时回退到系统默认字体。
 
 ## 许可证
 

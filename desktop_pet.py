@@ -1,4 +1,5 @@
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -7,6 +8,7 @@ from PyQt5.QtCore import QPoint, QSettings, Qt, QTimer
 from PyQt5.QtGui import (
     QCursor,
     QFont,
+    QFontDatabase,
     QIcon,
     QImage,
     QPainter,
@@ -22,15 +24,41 @@ from PyQt5.QtWidgets import (
 
 APP_DIR = Path(__file__).resolve().parent
 ASSETS = APP_DIR / "assets"
-SETTINGS_FILE = APP_DIR / "pet_settings.ini"
+
+if sys.platform.startswith("linux"):
+    config_home = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
+    SETTINGS_DIR = Path(config_home) / "Seisen"
+    SETTINGS_FILE = SETTINGS_DIR / "pet_settings.ini"
+else:
+    SETTINGS_FILE = APP_DIR / "pet_settings.ini"
+
 CHARACTER_NAME = "Seisen"
 
 VIEWS = ["front", "side", "back", "side_left"]
 FRAME_COUNT = 24
 
+FONT_CANDIDATES = {
+    "win32": ["Microsoft YaHei", "PingFang SC", "SimHei"],
+    "darwin": ["PingFang SC", "Hiragino Sans GB", "Heiti SC"],
+    "linux": [
+        "Noto Sans CJK SC",
+        "Source Han Sans SC",
+        "WenQuanYi Micro Hei",
+        "WenQuanYi Zen Hei",
+        "Droid Sans Fallback",
+    ],
+}
+
+
 def ui_font(size):
-    family = "Microsoft YaHei" if sys.platform == "win32" else "PingFang SC"
-    return QFont(family, size)
+    key = "win32" if sys.platform == "win32" else ("darwin" if sys.platform == "darwin" else "linux")
+    available = set(QFontDatabase().families())
+    for family in FONT_CANDIDATES[key]:
+        if family in available:
+            return QFont(family, size)
+    font = QFont()
+    font.setPointSize(size)
+    return font
 
 
 LINES = [
@@ -50,6 +78,8 @@ LINES = [
 class DesktopPet(QWidget):
     def __init__(self):
         super().__init__()
+        if sys.platform.startswith("linux"):
+            SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
         self.settings = QSettings(str(SETTINGS_FILE), QSettings.IniFormat)
 
         screen = QApplication.primaryScreen().availableGeometry()
